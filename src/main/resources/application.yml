@@ -1,0 +1,36 @@
+server:
+  port: 9100
+
+spring:
+ 
+  application:
+    name: java-azuread
+
+  cloud:
+
+  main:
+    allow-bean-definition-overriding: true
+
+  security:
+    oauth2:
+      client:
+        registration:
+          azure:
+            client-id: 
+            client-secret: 
+            authorization-grant-type: authorization_code
+            redirect-uri: "http://localhost:9100/login/oauth2/code/azure"
+            scope: openid, profile, email
+        provider:
+          azure:
+            authorization-uri: https://login.microsoftonline.com/4980e013-b426-45b2-8d63-f162577a6a72/oauth2/v2.0/authorize
+            token-uri: https://login.microsoftonline.com/4980e013-b426-45b2-8d63-f162577a6a72/oauth2/v2.0/token
+            user-info-uri: https://graph.microsoft.com/oidc/userinfo
+            jwk-set-uri: https://login.microsoftonline.com/4980e013-b426-45b2-8d63-f162577a6a72/discovery/v2.0/keys
+            issuer-uri: https://login.microsoftonline.com/4980e013-b426-45b2-8d63-f162577a6a72/v2.0
+
+  
+
+
+
+
